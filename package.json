@@ -9,7 +9,8 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test",
-    "dist": "electron-builder --win portable --publish never"
+    "dist": "electron-builder --win portable --publish never",
+    "web": "node scripts/serve.js"
   },
   "devDependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
