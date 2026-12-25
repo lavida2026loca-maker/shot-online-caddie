@@ -114,3 +114,5 @@ h3 i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-rad
 .ways{display:grid;gap:8px;margin-top:8px}
 kbd{display:inline-block;padding:1px 7px;font:700 13px/1.5 Tahoma,sans-serif;color:#222;background:linear-gradient(#fff,#e3e6e8);border:1px solid #6b7174;border-bottom-width:3px;border-radius:4px}
 #photoStatus:empty{display:none}
+#inputs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.weather .dial{flex:1 0 auto}
