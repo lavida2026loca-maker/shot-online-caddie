@@ -65,3 +65,20 @@ test("Klicks nur mit Kalibrierung", () => {
   assert.equal(C.aimClicks(-20, 200, deg), 10);
   assert.equal(C.aimClicks(-20, 200, null), null);
 });
+test("Spin: Backspin braucht mehr Kraft, Topspin weniger, Seitenspin verschiebt das Ziel", () => {
+  const o = { distance: 150, clubMax: 200 };
+  assert.ok(C.shot({ ...o, spinV: -5 }).power > 75 && C.shot({ ...o, spinV: 5 }).power < 75);
+  near(C.shot({ ...o, spinH: 4 }).aim, -6);
+  const s = { ...o, spinV: -6, spinH: 2, windSpeed: 3, windDir: 40 };
+  near(C.shotDistance({ ...s, power: C.shot(s).power }), 150);
+});
+test("Abschlagbahn: Testschläge ergeben genau die Faktoren, mit denen der Ball flog", () => {
+  const f = { ...C.DEFAULT_FACTORS, windHead: 2.4, windTail: 1.2, windCross: 0.8, spinLength: 1.5, spinSide: 0.6 };
+  const hit = o => C.shotDistance({ clubMax: 280, power: 100, factors: f, ...o });
+  near(C.measure("less", hit({ windSpeed: 5, windDir: 180 }), 280, 5), 2.4);
+  near(C.measure("more", hit({ windSpeed: 5, windDir: 0 }), 280, 5), 1.2);
+  near(C.measure("side", 280 * 0.8 * 5 / 100, 280, 5), 0.8);
+  near(C.measure("less", hit({ spinV: -5 }), 280, 5), 1.5);
+  assert.equal(C.measure("less", 300, 280, 5), null);
+  assert.equal(C.measure("less", 200, 0, 5), null);
+});

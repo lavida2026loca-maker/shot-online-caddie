@@ -36,6 +36,8 @@
     windHead: 2.0,    // % Weitenverlust je m/s Gegenwind
     windTail: 1.0,    // % Weitengewinn je m/s Rückenwind
     windCross: 1.0,   // % seitliche Abdrift je m/s Seitenwind
+    spinLength: 1.0,  // % Weite je Spin-Klick: Topspin weiter, Backspin kürzer
+    spinSide: 1.0,    // % seitliche Kurve je Spin-Klick
     breakFactor: 6.4, // seitliche Abweichung = Faktor * Quergefälle * Länge
   };
 
@@ -83,12 +85,16 @@
   }
 
   // windDir: Richtung, in die der Wind weht. 0 = Richtung Ziel, 90 = nach rechts, 180 = entgegen
-  function wind({ windSpeed = 0, windDir = 0, factors }) {
+  // spinV > 0 = Topspin, < 0 = Backspin; spinH > 0 = nach rechts, < 0 = nach links
+  function wind({ windSpeed = 0, windDir = 0, spinV = 0, spinH = 0, factors }) {
     const a = windDir * Math.PI / 180;
     const along = windSpeed * Math.cos(a);
     const cross = windSpeed * Math.sin(a);
     const gain = along >= 0 ? along * factors.windTail : along * factors.windHead;
-    return { scale: clamp(1 + gain / 100, 0.3, 2), drift: cross * factors.windCross / 100 };
+    return {
+      scale: clamp((1 + gain / 100) * (1 + spinV * factors.spinLength / 100), 0.3, 2),
+      drift: (cross * factors.windCross + spinH * factors.spinSide) / 100,
+    };
   }
   function heightYards(height, factors) {
     return height * (height >= 0 ? factors.heightUp : factors.heightDown);
@@ -138,6 +144,15 @@
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
+  // Abschlagbahn: aus einem Testschlag bei 100 % den Einfluss je m/s oder je Spin-Klick bestimmen.
+  // less/more: gemessene Weite, side: seitliche Abweichung in Yards
+  function measure(kind, value, max, steps) {
+    if (!(max > 0 && steps > 0 && value >= 0)) return null;
+    const share = kind === "less" ? 1 - value / max : kind === "more" ? value / max - 1 : value / max;
+    const k = Math.round(1000 * share / steps) / 10;
+    return k >= 0 && k <= 30 ? k : null;
+  }
+
   // Ziel-Klicks: Kalibrierung sagt, wie viele Grad ein Klick dreht
   function degPerClick({ clicks, distance, offset }) {
     return clicks > 0 && distance > 0 && offset > 0 ? Math.atan2(offset, distance) * 180 / Math.PI / clicks : null;
@@ -146,5 +161,5 @@
     return deg > 0 && distance > 0 ? Math.round(Math.atan2(Math.abs(aim), distance) * 180 / Math.PI / deg) : null;
   }
 
-  return { PUTTERS, DEFAULT_FACTORS, CLUBS, CHIP_CLUBS, chartPower, chartYards, putt, puttDistance, shot, shotDistance, pickClub, puttRatio, shotRatio, median, degPerClick, aimClicks };
+  return { PUTTERS, DEFAULT_FACTORS, CLUBS, CHIP_CLUBS, chartPower, chartYards, putt, puttDistance, shot, shotDistance, pickClub, puttRatio, shotRatio, median, measure, degPerClick, aimClicks };
 });

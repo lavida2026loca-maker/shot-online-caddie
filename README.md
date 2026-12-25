@@ -9,12 +9,14 @@ Rechner für Abschlag, Chip und Putt in Shot Online. Du gibst die Werte aus dem 
 
 ## So geht's
 
-1. Unter **Meine Werte** die Weite deiner Schläger bei 100 % eintragen. Fürs Putten ist das nicht nötig.
-2. Im Spiel einen Screenshot machen und in der App mit Strg+V einfügen, hineinziehen oder über **Foto auslesen** laden.
-3. Gelb umrandete Werte prüfen, vor allem das Minus bei der Höhe. Den Windpfeil selbst einstellen.
+1. Beim ersten Start die Weite deines Drivers (1W) bei 100 % eintragen. Die übrigen Schläger schätzt die App, genaue Weiten trägst du unter **Meine Werte** ein. Fürs Putten ist das nicht nötig.
+2. Im Spiel mit Alt+Z einen Screenshot speichern und über **Screenshot** laden. Oder mit Windows+Umschalt+S kopieren und in der App mit Strg+V einfügen.
+3. Gelb umrandete Werte prüfen, vor allem das Minus bei der Höhe. Den Windpfeil selbst einstellen. Am Abschlag nimmt die App die Lochlänge als Entfernung, danach zählt die Zahl über der Fahne.
 4. Den Schlag wie angezeigt spielen.
 
 Damit die App Ziel-Klicks nennen kann, misst du sie einmal unter **Meine Werte**. In der Windows-App hält Strg+T das Fenster im Vordergrund. Im Spiel hilft dafür der Fenstermodus.
+
+Unter **Meine Werte → Einführung starten** zeigt die App mit Bildern, wie man auf der Abschlagbahn Weiten, Ziel-Klicks, Wind und Spin misst.
 
 ## Was gesichert ist und was geschätzt
 
@@ -23,7 +25,7 @@ Damit die App Ziel-Klicks nennen kann, misst du sie einmal unter **Meine Werte**
 | Putt-Kraft je Yard | Tabellen aus der [SOPedia](https://sopedia.mywikis.eu/wiki/Putter_Charts) |
 | Putt bergauf +1 %, bergab −2 % je 0,1 m | SOPedia |
 | Schlägerweiten | deine eigenen Werte |
-| Wind, Höhe bei langen Schlägen, Quergefälle | **geschätzt**, unter „Meine Werte“ änderbar |
+| Wind, Spin, Höhe bei langen Schlägen, Quergefälle | **geschätzt**, unter „Meine Werte“ änderbar |
 
 Mit **Schlag merken** gleicht die App Abweichungen je Schläger aus.
 

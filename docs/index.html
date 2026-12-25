@@ -16,7 +16,7 @@
 <header>
   <img src="icon-192.png" alt="">
   <h1>Shot Online Caddie</h1>
-  <button id="photoBtn" class="btn">Foto auslesen</button>
+  <button id="photoBtn" class="btn">Screenshot</button>
   <input type="file" id="file" accept="image/*" hidden>
 </header>
 
@@ -29,22 +29,35 @@
 
 <main>
   <section id="photo" class="panel" hidden>
-    <div class="bar"><h2>Foto</h2><button class="link" id="photoClose">Schließen</button></div>
+    <div class="bar"><h2>Screenshot auslesen</h2><button class="link" id="photoClose">Schließen</button></div>
+    <div id="photoHelp">
+      <p><b>Freiwillig:</b> Spart dir das Abtippen. Die App liest Wind, Untergrund, Höhe und Entfernung aus deinem Spielbild. Du kannst alles auch von Hand eingeben.</p>
+      <ol class="how">
+        <li><b>Bild machen</b>, wenn du am Ball stehst. Fahne, WEATHER und der Ball unten müssen zu sehen sein, kein Fenster darf davor liegen.
+          <span class="ways"><span><kbd>Alt</kbd>+<kbd>Z</kbd> im Spiel speichert das Bild als Datei.</span><span><kbd>Windows</kbd>+<kbd>Umschalt</kbd>+<kbd>S</kbd> kopiert es, dann das ganze Spielfenster markieren.</span></span></li>
+        <li><b>Bild laden:</b> Datei auswählen, hier hineinziehen oder das kopierte Bild mit <kbd>Strg</kbd>+<kbd>V</kbd> einfügen.
+          <button class="btn" id="choose">Bild auswählen</button>
+          <small>Das Spiel speichert normalerweise in C:\Program Files (x86)\ShotOnline\ScreenShot</small></li>
+        <li><b>Prüfen:</b> Die App füllt die Felder aus und umrandet sie gelb. Vergleiche sie mit dem Spiel und dreh den Windpfeil passend.</li>
+      </ol>
+    </div>
     <p id="photoStatus" role="status"></p>
-    <details id="photoMore"><summary>Bild zeigen und Zahl selbst markieren</summary>
+    <details id="photoMore" hidden><summary>Bild zeigen und Zahl selbst markieren</summary>
     <canvas id="shot"></canvas>
-    <p class="hint">Zahl falsch oder nicht erkannt? Wert wählen und die Zahl im Bild mit einem Rahmen markieren.</p>
+    <p class="hint">Zahl falsch oder nicht erkannt? Unten den Wert antippen und dann im Bild mit gedrückter Maustaste einen Rahmen um die Zahl ziehen.</p>
     <div class="seg" id="pick">
       <button data-pick="distance">Entfernung</button><button data-pick="height">Höhe</button><button data-pick="windSpeed">Wind</button><button data-pick="lie">Untergrund</button>
     </div></details>
   </section>
 
-  <section id="result" class="panel result" aria-live="polite"></section>
   <section id="inputs" class="panel"></section>
+  <section id="result" class="panel result" aria-live="polite"></section>
   <section id="feedback" class="panel"></section>
   <section id="setup" hidden></section>
 </main>
 
+<button id="mini" hidden aria-label="Zum Ergebnis springen"></button>
+<dialog id="guide" aria-label="Einführung Abschlagbahn"></dialog>
 <div id="drop" hidden>Screenshot hier ablegen</div>
 <script src="vendor/tesseract.min.js"></script>
 <script src="calc.js"></script>

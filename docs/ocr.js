@@ -60,17 +60,21 @@
 
   // Bereiche der Spielanzeige als Anteil am Bild
   const AREAS = [
-    { keys: ["windSpeed", "lieMin", "lieMax"], box: [0.2, 0.9, 0.55, 0.055], passes: [["white", 150], ["white", 120], ["white", 185]] },
+    { keys: ["windSpeed", "lieMin", "lieMax"], box: [0.18, 0.9, 0.66, 0.06], passes: [["white", 150], ["white", 120], ["white", 185]] },
     { keys: ["height", "distance"], box: [0.3, 0, 0.4, 0.12], psm: 6, passes: [["white", 110], ["white", 95], ["white", 130], ["white", 160], ["white", 200]] },
-    { keys: ["distance"], box: [0.88, 0, 0.12, 0.07], passes: [["blue", 200], ["blue", 160], ["white", 150]] },
+    // Oben rechts steht die Lochlänge. Sie ist nur am Abschlag auch die Entfernung.
+    { keys: ["distance"], hole: true, box: [0.88, 0, 0.12, 0.07], passes: [["blue", 200], ["blue", 160], ["white", 150]] },
     { keys: ["height", "distance"], box: [0.15, 0.1, 0.7, 0.35], passes: [["white", 190], ["white", 150], ["white", 120]] },
   ];
 
-  async function scan(img, onProgress = () => {}) {
+  async function scan(img, onProgress = () => {}, { tee = false } = {}) {
     const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
     const found = {}, raw = [];
-    for (let i = 0; i < AREAS.length; i++) {
-      const a = AREAS[i];
+    let fromHole = false;
+    const order = [AREAS[0], AREAS[1], AREAS[3], AREAS[2]];
+    for (let i = 0; i < order.length; i++) {
+      const a = order[i];
+      if (a.hole && (!tee || "distance" in found || found.lieMin < 98)) continue;
       onProgress((i + 0.2) / AREAS.length);
       const box = { x: a.box[0] * W, y: a.box[1] * H, w: a.box[2] * W, h: a.box[3] * H };
       for (const [mode, th] of a.passes) {
@@ -78,11 +82,11 @@
         const text = await read(prepare(img, box, mode, th), a.psm || 11);
         raw.push(`${i}/${mode}${th}: ${text.replace(/\s+/g, " ")}`);
         const r = parse(text);
-        for (const k of a.keys) if (!(k in found) && k in r) found[k] = r[k];
+        for (const k of a.keys) if (!(k in found) && k in r) { found[k] = r[k]; if (a.hole) fromHole = true; }
       }
     }
     onProgress(1);
-    return { found, raw };
+    return { found, raw, fromHole };
   }
 
   // Vom Nutzer markierter Bereich: erst mit Einheit lesen, sonst die nackte Zahl nehmen
