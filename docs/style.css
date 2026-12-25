@@ -1,0 +1,49 @@
+:root{--bg:#12241b;--panel:#1a3227;--field:#0d1b14;--line:#31503f;--text:#eef3ea;--dim:#a9bfb0;--flag:#ffd23f;--red:#e5484d;--ink:#17210f;--r:8px;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:12px 16px;max-width:980px;margin:auto}
+h1{font-size:17px;font-weight:600;margin:0;flex:1}
+h2{font-size:16px;font-weight:600;margin:0 0 10px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+.btn{background:var(--flag);color:var(--ink);border:0;border-radius:var(--r);padding:9px 14px;font-weight:600;min-height:42px}
+.btn.quiet{background:transparent;color:var(--text);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--flag);padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(4,auto);max-width:980px;margin:auto;padding:0 16px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;color:var(--dim);white-space:nowrap}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--flag);font-weight:600}
+main{max-width:980px;margin:auto;padding:14px 16px 40px;display:grid;gap:14px;align-items:start}
+.panel{background:var(--panel);border-radius:12px;padding:16px;min-width:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.hint{color:var(--dim);font-size:14px;margin:6px 0 10px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big strong{font-size:60px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--flag)}
+.big span{font-size:20px}
+.meter{margin:16px 0 14px}
+.meter svg{display:block;width:100%;height:auto}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+ol.steps li{counter-increment:s;padding-left:32px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:13px}
+.note{border-top:1px solid var(--line);margin:12px 0 0;padding-top:10px;font-size:14px;color:var(--dim)}
+.warn{color:var(--flag)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.f label,.f .lab{display:block;font-size:14px;color:var(--dim);margin-bottom:4px}
+.num{display:flex;background:var(--field);border:1px solid var(--line);border-radius:var(--r)}
+.num input{width:100%;min-width:0;background:none;border:0;padding:9px 4px;text-align:center;font-variant-numeric:tabular-nums}
+.num button{background:none;border:0;width:42px;flex:none;font-size:20px;color:var(--dim)}
+.num.check{border-color:var(--flag);box-shadow:0 0 0 1px var(--flag)}
+.num.bad{border-color:var(--red)}
+select,.plain{width:100%;background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--field)}
+.seg button{flex:1;background:none;border:0;padding:9px 6px;color:var(--dim);font-size:14px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--text);font-weight:600}
+.dial{width:150px;touch-action:none;cursor:pointer;display:block;margin:auto}
+#shot{width:100%;border-radius:var(--r);touch-action:none;cursor:crosshair;display:block}
+#setup{display:grid;gap:14px}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+#drop{position:fixed;inset:0;background:#0d1b14e6;display:grid;place-items:center;font-size:24px;border:4px dashed var(--flag);pointer-events:none}
+a{color:var(--flag)}
+@media(min-width:800px){main{grid-template-columns:1fr 1fr}#photo,#setup{grid-column:1/-1}#feedback{grid-column:1/-1}}
+summary{cursor:pointer;color:var(--flag);padding:4px 0}#photo p{margin:0 0 8px}#shot{margin-top:8px}

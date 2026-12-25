@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+<title>Shot Online Caddie</title>
+<meta name="description" content="Abschlag-, Chip- und Putt-Rechner für Shot Online">
+<meta name="theme-color" content="#12241b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Shot Online Caddie</h1>
+  <button id="photoBtn" class="btn">Foto auslesen</button>
+  <input type="file" id="file" accept="image/*" hidden>
+</header>
+
+<nav role="tablist" aria-label="Bereich">
+  <button role="tab" data-tab="full">Abschlag</button>
+  <button role="tab" data-tab="chip">Chip</button>
+  <button role="tab" data-tab="putt">Putt</button>
+  <button role="tab" data-tab="setup">Meine Werte</button>
+</nav>
+
+<main>
+  <section id="photo" class="panel" hidden>
+    <div class="row between"><h2>Foto</h2><button class="link" id="photoClose">Schließen</button></div>
+    <p id="photoStatus" role="status"></p>
+    <details id="photoMore"><summary>Bild zeigen und Zahl selbst markieren</summary>
+    <canvas id="shot"></canvas>
+    <p class="hint">Zahl falsch oder nicht erkannt? Wert wählen und die Zahl im Bild mit einem Rahmen markieren.</p>
+    <div class="seg" id="pick">
+      <button data-pick="distance">Entfernung</button><button data-pick="height">Höhe</button><button data-pick="windSpeed">Wind</button><button data-pick="lie">Untergrund</button>
+    </div></details>
+  </section>
+
+  <section id="result" class="panel result" aria-live="polite"></section>
+  <section id="inputs" class="panel"></section>
+  <section id="feedback" class="panel"></section>
+  <section id="setup" hidden></section>
+</main>
+
+<div id="drop" hidden>Screenshot hier ablegen</div>
+<script src="vendor/tesseract.min.js"></script>
+<script src="calc.js"></script>
+<script src="ocr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

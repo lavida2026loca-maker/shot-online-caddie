@@ -1,0 +1,38 @@
+{
+  "name": "shot-online-caddie",
+  "productName": "Shot Online Caddie",
+  "version": "1.0.0",
+  "description": "Abschlag-, Chip- und Putt-Rechner für Shot Online",
+  "main": "electron/main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "build": {
+    "appId": "io.github.shotonlinecaddie",
+    "files": [
+      "electron/**",
+      "docs/**"
+    ],
+    "electronLanguages": [
+      "de",
+      "en-US"
+    ],
+    "win": {
+      "icon": "docs/icon-512.png",
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "Shot-Online-Caddie.exe"
+    }
+  }
+}
