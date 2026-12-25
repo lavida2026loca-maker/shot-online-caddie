@@ -13,7 +13,7 @@ app.whenReady().then(() => {
   });
 
   const win = new BrowserWindow({
-    width: 460, height: 860, minWidth: 360, minHeight: 480, backgroundColor: "#12241b",
+    width: 460, height: 860, minWidth: 360, minHeight: 480, backgroundColor: "#2f7a24",
     icon: path.join(ROOT, "icon-512.png"), webPreferences: { sandbox: true, contextIsolation: true },
   });
   Menu.setApplicationMenu(Menu.buildFromTemplate([

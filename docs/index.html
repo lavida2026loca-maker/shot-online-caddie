@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
 <title>Shot Online Caddie</title>
 <meta name="description" content="Abschlag-, Chip- und Putt-Rechner für Shot Online">
-<meta name="theme-color" content="#12241b">
+<meta name="theme-color" content="#2b2e30">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -14,6 +14,7 @@
 </head>
 <body>
 <header>
+  <img src="icon-192.png" alt="">
   <h1>Shot Online Caddie</h1>
   <button id="photoBtn" class="btn">Foto auslesen</button>
   <input type="file" id="file" accept="image/*" hidden>
@@ -28,7 +29,7 @@
 
 <main>
   <section id="photo" class="panel" hidden>
-    <div class="row between"><h2>Foto</h2><button class="link" id="photoClose">Schließen</button></div>
+    <div class="bar"><h2>Foto</h2><button class="link" id="photoClose">Schließen</button></div>
     <p id="photoStatus" role="status"></p>
     <details id="photoMore"><summary>Bild zeigen und Zahl selbst markieren</summary>
     <canvas id="shot"></canvas>

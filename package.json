@@ -1,7 +1,7 @@
 {
   "name": "shot-online-caddie",
   "productName": "Shot Online Caddie",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Abschlag-, Chip- und Putt-Rechner für Shot Online",
   "main": "electron/main.js",
   "license": "MIT",
