@@ -4,8 +4,8 @@ Rechner für Abschlag, Chip und Putt in Shot Online. Du gibst die Werte aus dem 
 
 ## Herunterladen
 
-- **Windows:** `Shot-Online-Caddie.exe` unter **Releases** laden und starten, ohne Installation. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
-- **Handy oder Browser:** GitHub Pages für den Ordner `/docs` einschalten (Settings → Pages → Branch `main`, Ordner `/docs`), die Seite öffnen und „Zum Startbildschirm hinzufügen“ wählen.
+- **Handy oder Browser:** [App öffnen](https://lavida2026loca-maker.github.io/shot-online-caddie/) und im Browser-Menü „Zum Startbildschirm hinzufügen“ wählen. Läuft danach auch offline.
+- **Windows:** [Shot-Online-Caddie.exe laden](https://github.com/lavida2026loca-maker/shot-online-caddie/releases/latest/download/Shot-Online-Caddie.exe) und starten, ohne Installation. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
 
 ## So geht's
 
