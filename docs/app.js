@@ -34,7 +34,7 @@
   const parseNum = t => /^-?\d+([.,]\d+)?$/.test(t.trim()) ? parseFloat(t.replace(",", ".")) : NaN;
   const calcTab = () => (S.tab === "setup" ? null : S.tab);
   const learnKey = (tab, id) => `${tab}:${id}`;
-  const correction = key => Calc.median(S.learn[key]);
+  const correction = key => Calc.learned(S.learn[key]);
 
   /* ---------- Eingabefelder ---------- */
   const F = {
@@ -158,7 +158,7 @@
       last = { key, power: Math.round(r.power), ratio: (p, a) => Calc.puttRatio({ putter: S.putter, power: p, height: v.height }, a) };
       h = `${hud(t, v, r, "PT")}<div class="pad"><div class="card"><ol class="steps">${aimText(r.aim, v.distance)}${strike(r.power)}</ol></div>`;
       h += r.notes.map(n => `<p class="note warn">${n}</p>`).join("");
-      h += `<p class="note">Tabelle: ${de(r.base)} %${r.slope ? `, Höhe: ${r.slope > 0 ? "+" : "−"}${de(Math.abs(r.slope))} %` : ""}.${v.sideSlope ? " Die Zielkorrektur für das Quergefälle ist geschätzt." : ""}${learned(key)}</p>`;
+      h += `<p class="note">${corr === 1 ? "Tabelle" : "Tabelle mit deiner Anpassung"}: ${de(r.base)} %${r.slope ? `, Höhe: ${r.slope > 0 ? "+" : "−"}${de(Math.abs(r.slope))} %` : ""}.${v.sideSlope ? " Die Zielkorrektur für das Quergefälle ist geschätzt." : ""}${learned(key)}</p>`;
     } else {
       const ids = t === "chip" ? Calc.CHIP_CLUBS : Calc.CLUBS.map(c => c[0]);
       const pick = S.club[t] === "auto" ? ids : [S.club[t]];
@@ -197,16 +197,17 @@
   function learned(key) {
     const n = (S.learn[key] || []).length;
     if (!n) return "";
+    if (n < Calc.LEARN_MIN) return ` ${n} von ${Calc.LEARN_MIN} Schlägen gemerkt, danach passt sich die Rechnung an.`;
     const d = Math.round((correction(key) - 1) * 100);
-    return ` Aus ${n} ${n === 1 ? "Schlag" : "Schlägen"} gelernt: ${d === 0 ? "keine Abweichung" : `Ball geht ${Math.abs(d)} % ${d > 0 ? "weiter" : "kürzer"}`}.`;
+    return ` Aus ${n} Schlägen gelernt: ${d === 0 ? "keine Abweichung" : `Ball geht ${Math.abs(d)} % ${d > 0 ? "weiter" : "kürzer"}`}.`;
   }
 
   function renderFeedback(msg = "") {
     const el = $("#feedback");
     el.hidden = !last; if (!last) return;
-    el.innerHTML = `<h2>Ball zu kurz oder zu weit?</h2><details${msg ? " open" : ""}><summary>Echte Weite eintragen, die App lernt daraus</summary><p class="hint">Damit passt sich die Rechnung an deinen Schläger an. Bei eingelochten Bällen überspringen.</p>
+    el.innerHTML = `<h2>Ball zu kurz oder zu weit?</h2><details${msg ? " open" : ""}><summary>Echte Weite eintragen, ab 3 Schlägen passt sich die App an</summary><p class="hint">Damit passt sich die Rechnung an deinen Schläger an. Bei eingelochten Bällen überspringen.</p>
       <div class="grid">${field("played", last.power, ["Gespielte Kraft (%)", 1, 1, 110], "data-fb")}${field("actual", 0, ["Tatsächliche Weite (y)", 1, 0.1, 700], "data-fb")}</div>
-      <div class="row" style="margin-top:12px"><button class="btn quiet" id="learn">Schlag merken</button><span role="status">${msg}</span></div></details>`;
+      <div class="row" style="margin-top:12px"><button class="btn quiet" id="learn">Schlag merken</button>${(S.learn[last.key] || []).length ? `<button class="btn quiet" id="unlearn">Letzten löschen</button>` : ""}<span role="status">${msg}</span></div></details>`;
   }
 
   /* ---------- Meine Werte ---------- */
@@ -321,6 +322,8 @@
       if (!k || k < 0.4 || k > 2) { renderFeedback(k ? "Der Wert weicht zu stark ab. Bitte prüfen." : "Bitte Kraft und Weite eintragen."); return; }
       S.learn[last.key] = [...(S.learn[last.key] || []), k].slice(-9);
       save(); renderResult(); renderFeedback("Gemerkt.");
+    } else if (b.id === "unlearn") {
+      S.learn[last.key] = S.learn[last.key].slice(0, -1); save(); renderResult(); renderFeedback("Letzter Schlag gelöscht.");
     } else if (b.id === "guess") {
       const w = S.clubs["1W"];
       if (!w) { $("#guessMsg").textContent = "Bitte zuerst die Weite für 1W eintragen."; return; }

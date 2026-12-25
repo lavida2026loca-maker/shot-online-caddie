@@ -1,4 +1,4 @@
-const CACHE = "caddie-1.2.0";
+const CACHE = "caddie-1.2.1";
 const FILES = ["./", "style.css", "calc.js", "ocr.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "vendor/tesseract.min.js"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("caddie-") && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));

@@ -144,6 +144,10 @@
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
+  // Erst ab drei Schlägen anpassen, sonst verzerrt ein einzelner Ausreißer alles
+  const LEARN_MIN = 3;
+  function learned(list) { return list && list.length >= LEARN_MIN ? median(list) : 1; }
+
   // Abschlagbahn: aus einem Testschlag bei 100 % den Einfluss je m/s oder je Spin-Klick bestimmen.
   // less/more: gemessene Weite, side: seitliche Abweichung in Yards
   function measure(kind, value, max, steps) {
@@ -161,5 +165,5 @@
     return deg > 0 && distance > 0 ? Math.round(Math.atan2(Math.abs(aim), distance) * 180 / Math.PI / deg) : null;
   }
 
-  return { PUTTERS, DEFAULT_FACTORS, CLUBS, CHIP_CLUBS, chartPower, chartYards, putt, puttDistance, shot, shotDistance, pickClub, puttRatio, shotRatio, median, measure, degPerClick, aimClicks };
+  return { PUTTERS, DEFAULT_FACTORS, CLUBS, CHIP_CLUBS, chartPower, chartYards, putt, puttDistance, shot, shotDistance, pickClub, puttRatio, shotRatio, median, learned, LEARN_MIN, measure, degPerClick, aimClicks };
 });

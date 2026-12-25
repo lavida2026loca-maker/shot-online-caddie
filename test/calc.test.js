@@ -82,3 +82,9 @@ test("Abschlagbahn: Testschläge ergeben genau die Faktoren, mit denen der Ball 
   assert.equal(C.measure("less", 300, 280, 5), null);
   assert.equal(C.measure("less", 200, 0, 5), null);
 });
+test("Ein einzelner Ausreißer ändert nichts, drei Schläge schon", () => {
+  assert.equal(C.learned([0.7]), 1);
+  assert.equal(C.learned([0.7, 0.72]), 1);
+  assert.equal(C.learned([0.7, 1.02, 0.98]), 0.98);
+  assert.equal(C.learned(undefined), 1);
+});

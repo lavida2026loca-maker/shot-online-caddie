@@ -27,7 +27,7 @@ Unter **Meine Werte → Einführung starten** zeigt die App mit Bildern, wie man
 | Schlägerweiten | deine eigenen Werte |
 | Wind, Spin, Höhe bei langen Schlägen, Quergefälle | **geschätzt**, unter „Meine Werte“ änderbar |
 
-Mit **Schlag merken** gleicht die App Abweichungen je Schläger aus.
+Mit **Schlag merken** gleicht die App ab drei Schlägen Abweichungen je Schläger aus.
 
 Fotos und Werte bleiben auf deinem Gerät. Die App greift nicht auf das Spiel zu.
 
